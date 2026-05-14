@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zendesk Bulk Messaging Portfolio Demo</title>
+    <meta name="description" content="Automated Bulk Reply & Auto-Solve Tool for Zendesk Messaging Tickets. Interactive demo with simulated bulk send process.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <div class="header__brand">
+                <div>
+                    <h1 class="header__title">Zendesk Bulk Messaging</h1>
+                    <p class="header__subtitle">Automated Reply & Solve Tool</p>
+                </div>
+            </div>
+            <div class="header__actions">
+                <span class="header__badge" id="statusBadge">
+                    <span class="header__badge-dot"></span>
+                    Demo Mode
+                </span>
+                <a href="https://github.com/ilhamsugoi/zendesk-bulk-messaging" target="_blank" class="header__github-btn" title="View on GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    Source Code
+                </a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero__content">
+                <div class="hero__text">
+                    <span class="hero__tag">Portfolio Project</span>
+                    <h2 class="hero__heading">
+                        Bulk <span class="gradient-text">Message & Auto-Solve</span> for Zendesk
+                    </h2>
+                    <p class="hero__description">
+                        A Python automation tool that sends templated messages to hundreds of customers 
+                        via Sunshine Conversations API and auto-solves their tickets, handling mass 
+                        incidents in minutes instead of hours.
+                    </p>
+                    <div class="hero__tech-stack">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">Zendesk REST API</span>
+                        <span class="tech-pill">Sunshine Conversations</span>
+                        <span class="tech-pill">Google Colab</span>
+                        <span class="tech-pill">Exponential Backoff</span>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="flow-diagram">
+                        <div class="flow-node flow-node--zendesk">
+                            <div class="flow-node__icon">
+                                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="Zendesk">
+                                    <path fill="#03363D" d="M11.07 8.709v13.576H0L11.07 8.709zM11.07 3.724C11.07 6.78 8.593 9.256 5.535 9.256 2.479 9.256 0 6.78 0 3.724h11.07zm1.86 18.56c0-3.056 2.478-5.532 5.535-5.532S24 19.228 24 22.284H12.93zm0-5.528V3.177L24 3.176 12.93 16.755z"/>
+                                </svg>
+                            </div>
+                            <span>Zendesk View</span>
+                        </div>
+                        <div class="flow-arrow">
+                            <svg viewBox="0 0 60 24" fill="none">
+                                <path d="M0 12H50M50 12L42 4M50 12L42 20" stroke="url(#arrow-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="arrow-grad" x1="0" y1="12" x2="60" y2="12"><stop stop-color="#6366f1" stop-opacity="0.3"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <div class="flow-node flow-node--python">
+                            <div class="flow-node__icon">
+                                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="Python">
+                                    <path fill="#3776AB" d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85c.578 0 1.046.47 1.046 1.052 0 .581-.468 1.051-1.046 1.051-.579 0-1.047-.47-1.047-1.051 0-.582.468-1.052 1.047-1.052z"/>
+                                    <path fill="#FFD43B" d="M12.087 24c6.093 0 5.713-2.656 5.713-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.087 24zm3.206-1.85c-.578 0-1.046-.47-1.046-1.052 0-.581.468-1.051 1.046-1.051.579 0 1.047.47 1.047 1.051 0 .582-.468 1.052-1.047 1.052z"/>
+                                </svg>
+                            </div>
+                            <span>Python Script</span>
+                        </div>
+                        <div class="flow-arrow">
+                            <svg viewBox="0 0 60 24" fill="none">
+                                <path d="M0 12H50M50 12L42 4M50 12L42 20" stroke="url(#arrow-grad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs><linearGradient id="arrow-grad2" x1="0" y1="12" x2="60" y2="12"><stop stop-color="#8b5cf6" stop-opacity="0.3"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <div class="flow-node flow-node--sunshine">
+                            <div class="flow-node__icon">
+                                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="Sunshine Conversations">
+                                    <path fill="#F4C430" d="M12 2C12 2 12 12 12 12C12 12 22 12 22 12C22 6.477 17.523 2 12 2Z"/>
+                                    <path fill="#F4C430" d="M12 12C12 12 2 12 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 12 12 12 12 12Z"/>
+                                </svg>
+                            </div>
+                            <span>Sunshine API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls" id="controls">
+            <div class="controls__inner">
+                <div class="controls__left">
+                    <h3 class="controls__title">Live Simulation</h3>
+                    <p class="controls__desc">Click to simulate the bulk messaging process with mock data</p>
+                </div>
+                <div class="controls__right">
+                    <button class="btn btn--primary" id="btnBulkSend" onclick="runBulkSend()">
+                        <span class="btn__icon">📨</span>
+                        Run Bulk Send
+                    </button>
+                    <button class="btn btn--secondary" id="btnReset" onclick="resetDemo()">
+                        <span class="btn__icon">🔄</span>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard" id="dashboard">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card--total" id="cardTotal">
+                    <div class="stat-card__header">
+                        <span class="stat-card__label">Total in View</span>
+                        <span class="stat-card__icon">📋</span>
+                    </div>
+                    <div class="stat-card__value" id="totalCount">0</div>
+                    <div class="stat-card__footer">Tickets to process</div>
+                    <div class="stat-card__bar stat-card__bar--total"></div>
+                </div>
+
+                <div class="stat-card stat-card--sent" id="cardSent">
+                    <div class="stat-card__header">
+                        <span class="stat-card__label">Sent & Solved</span>
+                        <span class="stat-card__icon">✅</span>
+                    </div>
+                    <div class="stat-card__value" id="sentCount">0</div>
+                    <div class="stat-card__footer">Successfully processed</div>
+                    <div class="stat-card__bar stat-card__bar--sent"></div>
+                </div>
+
+                <div class="stat-card stat-card--skipped" id="cardSkipped">
+                    <div class="stat-card__header">
+                        <span class="stat-card__label">Template / Skip</span>
+                        <span class="stat-card__icon">⊘</span>
+                    </div>
+                    <div class="stat-card__value" id="skippedCount">0</div>
+                    <div class="stat-card__footer">Outside 24h or tagged</div>
+                    <div class="stat-card__bar stat-card__bar--skipped"></div>
+                </div>
+
+                <div class="stat-card stat-card--failed" id="cardFailed">
+                    <div class="stat-card__header">
+                        <span class="stat-card__label">Failed</span>
+                        <span class="stat-card__icon">⚠️</span>
+                    </div>
+                    <div class="stat-card__value" id="failedCount">0</div>
+                    <div class="stat-card__footer">Errors encountered</div>
+                    <div class="stat-card__bar stat-card__bar--failed"></div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="dashboard__columns">
+                <!-- Console Log -->
+                <div class="panel panel--console" id="panelConsole">
+                    <div class="panel__header">
+                        <h3 class="panel__title">🖥️ Console Output</h3>
+                        <span class="panel__badge" id="consoleBadge">Idle</span>
+                    </div>
+                    <div class="panel__body">
+                        <div class="console-output" id="consoleOutput">
+                            <div class="console-line console-line--info">Waiting for bulk send to start...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Preview -->
+                <div class="panel panel--message" id="panelMessage">
+                    <div class="panel__header">
+                        <h3 class="panel__title">💬 WhatsApp Conversation Preview</h3>
+                        <span class="panel__badge panel__badge--active" id="windowBadge">active: 03h 12m</span>
+                    </div>
+                    <div class="panel__body">
+                        <div class="chat-preview">
+                            <div class="chat-bubble chat-bubble--customer">
+                                <p>Payment saya gagal tapi saldo sudah terpotong. Tolong dicek ya.</p>
+                                <span class="chat-bubble__meta">Customer · WhatsApp · 3 hours ago</span>
+                            </div>
+                            <div class="chat-bubble chat-bubble--business">
+                                <p>Hi! We're writing to let you know that the scheduled maintenance on our payment system has been completed. All services are now back to normal. If you still experience any issues, please reply to this message and our team will assist you. Thank you for your patience! 🙏</p>
+                                <span class="chat-bubble__meta">Business reply · no Meta template needed</span>
+                            </div>
+                        </div>
+                        <div class="chat-rule">
+                            <strong>Send condition</strong>
+                            <span>channel = WhatsApp, conversation_id exists, last inbound ≤ 24h, not already tagged.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket Table -->
+            <div class="panel panel--table" id="panelTable">
+                <div class="panel__header">
+                    <h3 class="panel__title">📄 Tickets in View (Mock Data)</h3>
+                    <span class="panel__badge" id="tableBadge">0 tickets</span>
+                </div>
+                <div class="panel__body">
+                    <div class="table-wrapper">
+                        <table class="ticket-table" id="ticketTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Subject</th>
+                                    <th>Requester</th>
+                                    <th>Status</th>
+                                    <th>Tags</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Showcase -->
+        <section class="code-section" id="codeSection">
+            <div class="code-section__header">
+                <h3 class="code-section__title">⚡ How It Works</h3>
+                <p class="code-section__desc">Key implementation highlights from the Python script</p>
+            </div>
+            <div class="code-cards">
+                <div class="code-card">
+                    <div class="code-card__label">1. Fetch Tickets from View</div>
+                    <pre class="code-card__pre"><code>def list_view_tickets_pages(view_id):
+    url = f"{ZD_BASE}/views/{view_id}/tickets.json"
+    while url:
+        r = req_with_retry("GET", url, auth=ZD_AUTH)
+        data = r.json()
+        yield data.get("tickets", [])
+        url = data.get("next_page")</code></pre>
+                </div>
+                <div class="code-card">
+                    <div class="code-card__label">2. Resolve Conversation ID</div>
+                    <pre class="code-card__pre"><code>def get_conversation_id_for_ticket(ticket):
+    # Try direct from ticket metadata
+    via = ticket.get("via") or {}
+    conv = via.get("source", {}).get("to", {})
+        .get("conversation_id")
+    if conv:
+        return conv.strip()
+
+    # Fallback: user identity → conversation
+    messaging_id = get_messaging_identity(
+        ticket["requester_id"]
+    )
+    return get_default_conversation(messaging_id)</code></pre>
+                </div>
+                <div class="code-card">
+                    <div class="code-card__label">3. Send Message & Solve</div>
+                    <pre class="code-card__pre"><code>def send_text_message(conversation_id, text):
+    url = f"{SC_BASE}/conversations/"
+        f"{conversation_id}/messages"
+    payload = {
+        "author": {"type": "business"},
+        "content": {"type": "text", "text": text}
+    }
+    req_with_retry("POST", url, auth=SC_AUTH,
+                   json=payload)
+
+def solve_and_tag_ticket(ticket_id, tags):
+    payload = {"ticket": {
+        "status": "solved", "tags": tags
+    }}
+    req_with_retry("PUT", url, auth=ZD_AUTH,
+                   json=payload)</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <h3 class="features__title">✨ Key Features</h3>
+            <div class="features__grid">
+                <div class="feature-card">
+                    <div class="feature-card__icon">🎯</div>
+                    <h4>View-Based Targeting</h4>
+                    <p>Processes only tickets from a specific Zendesk View. Precise targeting without affecting other queues.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">🔄</div>
+                    <h4>Retry with Backoff</h4>
+                    <p>Handles rate limits (429) and server errors (5xx) with exponential backoff, up to 5 attempts per request.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">🛡️</div>
+                    <h4>Idempotent Processing</h4>
+                    <p>Tags processed tickets to prevent duplicate sends. Safe to re-run without sending messages twice.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">📊</div>
+                    <h4>Progress Reporting</h4>
+                    <p>Real-time console output with per-ticket status and final summary of sent, skipped, and failed counts.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section class="comparison" id="comparison">
+            <h3 class="comparison__title">🔍 WhatsApp Bulk Capability Comparison</h3>
+            <p class="comparison__subtitle">How this tool compares to other platforms for bulk WhatsApp replies within the 24-hour service window.</p>
+            
+            <div class="comparison__highlight">
+                <div class="comparison__highlight-icon">⚡</div>
+                <div class="comparison__highlight-text">
+                    <h4>No Meta Template Approval Required (Inside 24h)</h4>
+                    <p>This tool uses <strong>Sunshine Conversations API</strong> to send structured messages (text, cards, carousels) 
+                    within the 24-hour session window, without submitting templates to Meta for approval. 
+                    It routes messages to the specific <code>conversation_id</code> tied to each ticket, ensuring replies land in the correct thread.</p>
+                </div>
+            </div>
+
+            <div class="comparison__panel">
+                <div class="comparison__panel-header">
+                    <h3 class="comparison__panel-title">📊 Platform Comparison</h3>
+                    <span class="comparison__panel-badge">24h window rules</span>
+                </div>
+                <div class="comparison__table-wrapper">
+                    <table class="comparison__table">
+                        <thead>
+                            <tr>
+                                <th>Platform / Approach</th>
+                                <th>Bulk WhatsApp Inside 24h</th>
+                                <th>Outside 24h</th>
+                                <th>Best Fit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="comparison__row--highlight">
+                                <td><strong>This Tool (Sunshine API)</strong></td>
+                                <td><span class="comparison__check">✅ Yes, ticket reply</span></td>
+                                <td><span class="comparison__warn">⚠️ Template or skip</span></td>
+                                <td>Mass incident replies from Zendesk Views</td>
+                            </tr>
+                            <tr>
+                                <td>Front</td>
+                                <td><span class="comparison__check">✅ Bulk reply</span></td>
+                                <td><span class="comparison__warn">⚠️ Template rule</span></td>
+                                <td>Shared inbox teams with native bulk</td>
+                            </tr>
+                            <tr>
+                                <td>Kommo / DoubleTick / Manychat</td>
+                                <td><span class="comparison__check">✅ Active sessions</span></td>
+                                <td><span class="comparison__warn">⚠️ Template required</span></td>
+                                <td>WhatsApp-first broadcast to contacts</td>
+                            </tr>
+                            <tr>
+                                <td>Zoho Desk</td>
+                                <td><span class="comparison__cross">❌ Not main flow</span></td>
+                                <td><span class="comparison__warn">⚠️ Template</span></td>
+                                <td>Mass template messages to tickets</td>
+                            </tr>
+                            <tr>
+                                <td>Qontak / WATI / respond.io</td>
+                                <td><span class="comparison__warn">⚠️ Campaign-specific</span></td>
+                                <td><span class="comparison__warn">⚠️ Template</span></td>
+                                <td>Approved-template blast workflows</td>
+                            </tr>
+                            <tr>
+                                <td>Freshdesk / Gorgias</td>
+                                <td><span class="comparison__warn">⚠️ Possible as reply</span></td>
+                                <td><span class="comparison__warn">⚠️ Template rule</span></td>
+                                <td>Support tickets and agent macros</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="comparison__notes">
+                <div class="comparison__note">
+                    <strong>💡 Why no template inside 24h?</strong>
+                    Sunshine Conversations sends structured messages within the active session window. Unlike platforms that require Meta-approved templates even for simple replies, this tool sends directly via the API without any approval process, as long as the customer messaged within 24 hours.
+                </div>
+                <div class="comparison__note">
+                    <strong>💬 Conversation-based routing</strong>
+                    The tool sends to the specific <code>conversation_id</code> linked to the ticket. It first checks ticket metadata, then falls back to the user's default conversation. This is conversation-based delivery: the message reaches the same thread the customer used, not a generic channel broadcast.
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Guardrails -->
+        <section class="guardrails" id="guardrails">
+            <h3 class="features__title">🛡️ Implementation Guardrails</h3>
+            <div class="features__grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="feature-card">
+                    <div class="feature-card__icon">⏱️</div>
+                    <h4>Check the Window</h4>
+                    <p>Do not assume every ticket is eligible. Verify the last inbound customer message timestamp is within 24 hours before sending.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">📨</div>
+                    <h4>Reply ≠ Broadcast</h4>
+                    <p>This is bulk reply to existing conversations, not cold outbound broadcast. The customer initiated contact first.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">🏷️</div>
+                    <h4>Idempotency via Tags</h4>
+                    <p>Tag processed tickets so reruns skip previously handled tickets and avoid duplicate customer messages.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adaptable to Other Platforms -->
+        <section class="adaptable" id="adaptable">
+            <h3 class="adaptable__title">🔄 Adaptable to Other Platforms</h3>
+            <p class="adaptable__subtitle">The same "reply to active conversation via API" pattern can be replicated on other helpdesk platforms with their respective APIs.</p>
+
+            <div class="adaptable__grid">
+                <div class="adaptable__card">
+                    <div class="adaptable__card-header">
+                        <span class="adaptable__card-name">Intercom</span>
+                        <span class="adaptable__card-effort adaptable__card-effort--low">Low effort</span>
+                    </div>
+                    <div class="adaptable__card-endpoint">POST /conversations/{id}/reply</div>
+                    <p class="adaptable__card-desc">Almost identical pattern. Reply as admin to existing conversations. Free-form text, no template needed.</p>
+                    <div class="adaptable__card-features">
+                        <span class="adaptable__card-feature">Admin reply</span>
+                        <span class="adaptable__card-feature">Free-form text</span>
+                        <span class="adaptable__card-feature">Close conversation</span>
+                    </div>
+                </div>
+
+                <div class="adaptable__card">
+                    <div class="adaptable__card-header">
+                        <span class="adaptable__card-name">Freshchat</span>
+                        <span class="adaptable__card-effort adaptable__card-effort--medium">Medium effort</span>
+                    </div>
+                    <div class="adaptable__card-endpoint">POST /v2/conversations/{id}/messages</div>
+                    <p class="adaptable__card-desc">Send messages to existing Freshchat conversations. Requires mapping Freshdesk tickets to Freshchat conversation IDs.</p>
+                    <div class="adaptable__card-features">
+                        <span class="adaptable__card-feature">Agent message</span>
+                        <span class="adaptable__card-feature">Ticket-chat mapping</span>
+                        <span class="adaptable__card-feature">Resolve action</span>
+                    </div>
+                </div>
+
+                <div class="adaptable__card">
+                    <div class="adaptable__card-header">
+                        <span class="adaptable__card-name">HubSpot</span>
+                        <span class="adaptable__card-effort adaptable__card-effort--medium">Medium effort</span>
+                    </div>
+                    <div class="adaptable__card-endpoint">POST /conversations/v3/.../threads/{id}/messages</div>
+                    <p class="adaptable__card-desc">New Conversations API v3 supports sending messages to existing threads. Also supports custom channels.</p>
+                    <div class="adaptable__card-features">
+                        <span class="adaptable__card-feature">Thread reply</span>
+                        <span class="adaptable__card-feature">Custom channels</span>
+                        <span class="adaptable__card-feature">Newer API</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="adaptable__summary">
+                <strong>Transferable skill:</strong> The core pattern (fetch tickets → find conversation → send reply → update status) works across platforms. 
+                Only the API endpoints and authentication methods change.
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer__inner">
+            <p class="footer__text">Built with ❤️ using Python, Zendesk API & Sunshine Conversations</p>
+            <p class="footer__note">This is a portfolio demo using mock data. No real credentials are exposed.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const saved = localStorage.getItem('theme');
+        if (saved) {
+            html.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.setAttribute('data-theme', 'dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                html.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
